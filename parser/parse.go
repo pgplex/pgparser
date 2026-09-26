@@ -74,6 +74,12 @@ func (l *parserLexer) Lex(lval *pgSymType) int {
 		lval.str = tok.Str
 	case ICONST:
 		lval.ival = tok.Ival
+	case PARAM:
+		// The PARAM token ($1, $2, ...) carries its number in Token.Ival
+		// (see Lexer.lexParam), but this switch never copied it into lval,
+		// so every ParamRef parsed with Number 0 regardless of its actual
+		// position.
+		lval.ival = tok.Ival
 	case FCONST, SCONST, BCONST, XCONST:
 		lval.str = tok.Str
 	case Op:
